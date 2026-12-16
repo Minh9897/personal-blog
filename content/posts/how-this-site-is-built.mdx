@@ -1,0 +1,16 @@
+---
+title: How this site is built
+excerpt: >
+  Next.js, TinaCMS, and a folder of Markdown files. A quick look at the stack
+  behind this blog.
+author: content/authors/minh.md
+date: 2026-12-12T09:00:00.000Z
+tags:
+  - tag: content/tags/building.mdx
+---
+
+This blog runs on [Next.js](https://nextjs.org) with [TinaCMS](https://tina.io) as the content layer.
+
+Every post, page, and setting lives as a file in this repository. TinaCMS reads those files, exposes them through GraphQL, and gives me a visual editor at `/admin` that writes changes straight back to disk.
+
+That means I can write in Markdown when I want, or open the editor and edit the landing page, posts, and global settings in the browser. No database to babysit, and the content is always versioned with the code.

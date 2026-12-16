@@ -31,6 +31,7 @@ URLs:
 | `content/authors/` | Author profiles |
 | `content/tags/` | Post tags |
 | `content/pages/about.mdx` | About page |
+| `content/home/index.json` | Landing page copy |
 | `content/global/index.json` | Site name, nav links, footer, theme |
 | `tina/config.tsx` | TinaCMS config and collections |
 | `tina/collection/` | Collection schemas |

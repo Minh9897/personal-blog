@@ -31,7 +31,7 @@ export const Header = () => {
                     style: header.icon!.style,
                   }}
                 />{" "}
-                <span>
+                <span className="font-display text-xl font-extrabold tracking-tight">
                   {header.name}
                 </span>
               </Link>
