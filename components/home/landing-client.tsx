@@ -6,6 +6,13 @@ import { format } from "date-fns";
 import { tinaField, useTina } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import ErrorBoundary from "@/components/error-boundary";
+import {
+  HeroScene,
+  PixelCoin,
+  PixelHeart,
+  PixelLogo,
+  PixelStar,
+} from "@/components/pixel/art";
 import type {
   HomeQuery,
   HomeQueryVariables,
@@ -21,52 +28,12 @@ export interface LandingClientProps {
   posts: PostConnectionQuery;
 }
 
-const revealStyle = (i: number) => ({ "--i": i }) as React.CSSProperties;
+const riseStyle = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 function formatDate(value?: string | null) {
   if (!value) return "";
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "" : format(date, "MMM d, yyyy");
-}
-
-function Spark({ className }: { className?: string }) {
-  const spokes = [0, 45, 90, 135];
-
-  return (
-    <svg
-      viewBox="0 0 320 320"
-      className={className}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g fill="none" strokeWidth="26" strokeLinecap="round">
-        <g stroke="var(--color-tangerine)" transform="translate(9 9)">
-          {spokes.map((angle) => (
-            <line
-              key={angle}
-              x1="160"
-              y1="52"
-              x2="160"
-              y2="268"
-              transform={`rotate(${angle} 160 160)`}
-            />
-          ))}
-        </g>
-        <g stroke="var(--color-cobalt)">
-          {spokes.map((angle) => (
-            <line
-              key={angle}
-              x1="160"
-              y1="52"
-              x2="160"
-              y2="268"
-              transform={`rotate(${angle} 160 160)`}
-            />
-          ))}
-        </g>
-      </g>
-    </svg>
-  );
 }
 
 export default function LandingClient({ home, posts }: LandingClientProps) {
@@ -76,89 +43,91 @@ export default function LandingClient({ home, posts }: LandingClientProps) {
   const items = (posts.postConnection.edges ?? []).flatMap((edge) =>
     edge?.node ? [edge.node] : [],
   );
-  const latest = items.slice(0, 4);
+  const latest = items.slice(0, 3);
 
   return (
     <ErrorBoundary>
-      <div className="bg-paper text-ink">
+      <div className="relative">
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden border-b-2 border-ink bg-butter"
+          className="relative overflow-hidden border-b-4 border-cream/15"
         >
           <div
             aria-hidden="true"
-            className="hero-grid pointer-events-none absolute inset-0"
+            className="hero-stars pointer-events-none absolute inset-0"
           />
-          <div className="relative mx-auto grid max-w-6xl gap-16 px-6 pb-24 pt-12 md:pb-28 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div
+            aria-hidden="true"
+            className="hero-grid-floor pointer-events-none absolute inset-x-0 bottom-0 h-48"
+          />
+
+          <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pb-14 pt-10 sm:px-6 md:px-8 md:pb-20 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-7">
               <p
-                className="reveal inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-paper px-4 py-1.5 text-sm font-semibold text-ink"
-                style={revealStyle(0)}
+                className="pixel-rise inline-flex items-center gap-3 border-2 border-cream/35 bg-panel px-3 py-2 font-pixel text-[9px] uppercase leading-[1.6] tracking-[0.06em] text-cyan"
+                style={riseStyle(0)}
               >
                 <span
                   aria-hidden="true"
-                  className="size-2.5 rounded-full bg-tangerine"
+                  className="pixel-blink inline-block size-2 bg-green"
                 />
-                Hi, I&apos;m Minh
+                Player 1 · Ready
               </p>
 
               <h1
                 id="hero-heading"
                 data-tina-field={tinaField(page, "heroHeadline")}
-                className="reveal font-display mt-6 text-balance text-[clamp(3.1rem,8.5vw,6.4rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-ink"
-                style={revealStyle(1)}
+                className="pixel-rise mt-6 text-balance font-pixel text-[clamp(1.85rem,4.4vw,3.35rem)] uppercase leading-[1.32] tracking-[0] text-cream [text-shadow:4px_4px_0_var(--color-deep-pink)]"
+                style={riseStyle(1)}
               >
                 {page.heroHeadline}
               </h1>
 
               <p
                 data-tina-field={tinaField(page, "heroIntro")}
-                className="reveal mt-7 max-w-xl text-pretty text-lg leading-relaxed text-ink/80 md:text-xl"
-                style={revealStyle(2)}
+                className="pixel-rise mt-6 max-w-xl text-pretty text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[1.35] text-cream/80"
+                style={riseStyle(2)}
               >
                 {page.heroIntro}
               </p>
 
               <div
-                className="reveal mt-9 flex flex-wrap items-center gap-4"
-                style={revealStyle(3)}
+                className="pixel-rise mt-8 flex flex-wrap items-center gap-4"
+                style={riseStyle(3)}
               >
-                <Link
-                  href="/posts"
-                  className="inline-flex items-center justify-center border-2 border-ink bg-ink px-6 py-3 text-base font-bold text-paper shadow-[4px_4px_0_0_var(--color-cobalt)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0_0_var(--color-cobalt)]"
-                >
+                <Link href="/posts" className="pixel-btn">
                   Read the blog
                 </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center justify-center border-2 border-ink bg-paper px-6 py-3 text-base font-bold text-ink transition-colors duration-200 hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                >
+                <Link href="/about" className="pixel-btn pixel-btn--ghost">
                   About me
                 </Link>
               </div>
+
+              {page.heroNote && (
+                <div
+                  className="pixel-rise mt-8 flex max-w-xl items-start gap-3 border-l-4 border-gold bg-panel/70 px-4 py-3"
+                  style={riseStyle(4)}
+                >
+                  <PixelHeart className="mt-0.5 size-5 shrink-0 text-pink" />
+                  <p
+                    data-tina-field={tinaField(page, "heroNote")}
+                    className="text-[1.22rem] leading-[1.3] text-cream/75"
+                  >
+                    {page.heroNote}
+                  </p>
+                </div>
+              )}
             </div>
 
-            <div className="relative flex justify-center lg:col-span-5">
-              <div className="relative w-full max-w-[20rem] sm:max-w-[22rem]">
-                <div className="animate-[spin_55s_linear_infinite] motion-reduce:animate-none">
-                  <Spark className="h-auto w-full drop-shadow-[7px_7px_0_rgba(21,22,28,0.92)]" />
+            <div className="relative lg:col-span-5">
+              <div className="relative mx-auto w-full max-w-[25rem] lg:max-w-none">
+                <PixelStar className="pixel-float absolute -left-2 top-6 z-10 size-8 text-gold sm:left-2" />
+                <PixelCoin className="pixel-float pixel-float--late absolute -right-1 top-10 z-10 size-8 text-gold sm:right-3" />
+                <PixelHeart className="pixel-float pixel-float--slow absolute -bottom-2 left-4 z-10 size-8 text-pink sm:left-10" />
+                <HeroScene className="relative z-[1] h-auto w-full drop-shadow-[8px_8px_0_rgba(5,6,15,0.7)]" />
+                <div className="absolute -bottom-3 right-0 z-10 border-2 border-cream bg-night px-3 py-2 font-pixel text-[9px] uppercase leading-[1.6] text-gold shadow-[4px_4px_0_var(--color-pink)] sm:right-2">
+                  Insert coin
                 </div>
-
-                {page.heroNote && (
-                  <div
-                    data-tina-field={tinaField(page, "heroNote")}
-                    className="absolute -bottom-10 -left-2 w-60 rotate-[-5deg] border-2 border-ink bg-paper p-5 text-ink shadow-[6px_6px_0_0_var(--color-ink)] sm:-left-10"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-2 border border-ink/20 bg-white/60"
-                    />
-                    <p className="font-display text-lg font-bold leading-snug">
-                      {page.heroNote}
-                    </p>
-                    <p className="mt-2 text-sm text-muted-foreground">— Minh</p>
-                  </div>
-                )}
               </div>
             </div>
           </div>
@@ -166,36 +135,48 @@ export default function LandingClient({ home, posts }: LandingClientProps) {
 
         <section
           aria-labelledby="latest-writing-heading"
-          className="bg-paper py-20 md:py-28"
+          className="relative py-14 md:py-20"
         >
-          <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-6xl px-5 sm:px-6 md:px-8">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
+                <p className="pixel-eyebrow">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block size-2 bg-gold"
+                  />
+                  Continue
+                </p>
                 <h2
                   id="latest-writing-heading"
-                  className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink md:text-6xl"
+                  className="mt-3 font-pixel text-[clamp(1.5rem,3vw,2.4rem)] uppercase leading-[1.35] text-cream"
                 >
                   Latest writing
                 </h2>
-                <p className="mt-3 max-w-md text-lg text-muted-foreground">
+                <p className="mt-3 max-w-md text-[1.3rem] leading-snug text-cream/65">
                   Things I&apos;ve been thinking about, building, and learning.
                 </p>
               </div>
               <Link
                 href="/posts"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-5 py-2 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                className="pixel-btn pixel-btn--ghost pixel-btn--sm"
               >
                 All posts
               </Link>
             </div>
 
-            <div className="mt-12 border-b-2 border-ink/15">
-              {latest.length === 0 ? (
-                <p className="border-t-2 border-ink/15 py-10 text-lg text-muted-foreground">
+            {latest.length === 0 ? (
+              <div className="pixel-panel mt-9 p-6">
+                <p className="font-pixel text-[11px] uppercase leading-[1.6] text-gold">
+                  No saves found
+                </p>
+                <p className="mt-2 text-[1.3rem] leading-snug text-cream/70">
                   No posts yet. The first one is on its way.
                 </p>
-              ) : (
-                latest.map((post) => {
+              </div>
+            ) : (
+              <div className="mt-9 grid gap-5 md:grid-cols-2">
+                {latest.map((post, index) => {
                   const url = `/posts/${post._sys.breadcrumbs.join("/")}`;
                   const tags =
                     post.tags
@@ -206,110 +187,149 @@ export default function LandingClient({ home, posts }: LandingClientProps) {
                     <Link
                       key={post.id}
                       href={url}
-                      className="group grid gap-4 border-t-2 border-ink/15 py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:grid-cols-12 md:gap-8 md:py-10"
+                      className="pixel-card group flex flex-col p-5 sm:p-6"
+                      style={
+                        {
+                          "--pixel-shadow":
+                            index % 2 === 0
+                              ? "var(--color-cyan)"
+                              : "var(--color-pink)",
+                        } as React.CSSProperties
+                      }
                     >
-                      <div className="flex flex-wrap items-center gap-3 md:col-span-3 md:flex-col md:items-start md:gap-2">
-                        <time
-                          dateTime={post.date ?? undefined}
-                          className="font-display text-lg font-bold text-ink"
-                        >
+                      <div className="flex flex-wrap items-center justify-between gap-3 font-pixel text-[9px] uppercase leading-[1.6] text-night/65">
+                        <time dateTime={post.date ?? undefined}>
                           {formatDate(post.date)}
                         </time>
-                        {tags.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {tags.map((tag, index) => (
-                              <span
-                                key={`${tag}-${index}`}
-                                className="rounded-full border border-ink/25 px-2.5 py-0.5 text-xs font-medium text-ink/70"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                        <span className="text-deep-pink">
+                          Stage {String(index + 1).padStart(2, "0")}
+                        </span>
                       </div>
 
-                      <div className="md:col-span-9">
-                        <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ink transition-colors group-hover:text-cobalt sm:text-3xl md:text-4xl">
-                          {post.title}
-                        </h3>
-                        {post.excerpt && (
-                          <div className="mt-3 max-w-2xl text-muted-foreground [&_p]:m-0 [&_p]:leading-relaxed">
-                            <TinaMarkdown content={post.excerpt} />
-                          </div>
-                        )}
-                        <span className="mt-5 inline-block text-sm font-bold text-ink underline decoration-ink/30 decoration-2 underline-offset-4 transition-colors group-hover:decoration-cobalt">
+                      <h3 className="mt-4 font-pixel text-[clamp(1rem,1.5vw,1.2rem)] uppercase leading-[1.5] text-night transition-colors duration-100 group-hover:text-deep-cyan">
+                        {post.title}
+                      </h3>
+
+                      {post.excerpt && (
+                        <div className="mt-3 max-w-2xl text-[1.25rem] leading-[1.3] text-night/75 [&_p]:m-0">
+                          <TinaMarkdown content={post.excerpt} />
+                        </div>
+                      )}
+
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+                        <div className="flex flex-wrap gap-2">
+                          {tags.map((tag, tagIndex) => (
+                            <span
+                              key={`${tag}-${tagIndex}`}
+                              className="pixel-tag pixel-tag--ink"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="font-pixel text-[9px] uppercase leading-[1.6] text-night underline decoration-2 underline-offset-4">
                           Read post
                         </span>
                       </div>
                     </Link>
                   );
-                })
-              )}
-            </div>
+                })}
+
+                <Link
+                  href="/posts"
+                  className="pixel-panel group flex min-h-[13rem] flex-col items-start justify-between gap-6 p-5 transition-colors duration-100 hover:border-gold sm:p-6"
+                >
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <PixelLogo className="h-7 w-11" />
+                      <span className="pixel-tag pixel-tag--gold">
+                        All stages
+                      </span>
+                    </div>
+                    <p className="mt-5 font-pixel text-[clamp(1rem,1.5vw,1.2rem)] uppercase leading-[1.5] text-cream">
+                      Browse every post
+                    </p>
+                    <p className="mt-2 text-[1.25rem] leading-snug text-cream/65">
+                      The full archive, newest first.
+                    </p>
+                  </div>
+                  <span className="pixel-btn pixel-btn--ghost pixel-btn--sm">
+                    Open archive
+                  </span>
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 
         <section
           aria-labelledby="about-heading"
-          className="relative overflow-hidden bg-ink py-20 text-paper md:py-28"
+          className="relative border-t-4 border-cream/10 bg-dusk py-14 md:py-20"
         >
-          <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-12 md:items-center md:gap-8">
-            <div className="md:col-span-7">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 md:px-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="pixel-eyebrow text-pink">Player profile</p>
               <h2
                 id="about-heading"
                 data-tina-field={tinaField(page, "aboutHeading")}
-                className="font-display text-balance text-4xl font-extrabold tracking-[-0.03em] md:text-6xl"
+                className="mt-3 text-balance font-pixel text-[clamp(1.5rem,3.2vw,2.4rem)] uppercase leading-[1.35] text-cream"
               >
                 {page.aboutHeading}
               </h2>
               <p
                 data-tina-field={tinaField(page, "aboutBody")}
-                className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-paper/75 md:text-xl"
+                className="mt-5 max-w-xl text-pretty text-[clamp(1.25rem,1.6vw,1.45rem)] leading-[1.4] text-cream/80"
               >
                 {page.aboutBody}
               </p>
-              <Link
-                href="/about"
-                className="mt-9 inline-flex items-center justify-center border-2 border-butter bg-butter px-6 py-3 text-base font-bold text-ink transition-colors hover:bg-transparent hover:text-butter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter"
-              >
+              <Link href="/about" className="pixel-btn mt-8">
                 More about me
               </Link>
             </div>
 
-            <div className="md:col-span-5">
-              <div className="mx-auto max-w-sm rotate-[2.5deg] border-2 border-ink bg-paper p-6 text-ink shadow-[8px_8px_0_0_var(--color-cobalt)] sm:p-7">
-                <p className="font-display text-2xl font-extrabold tracking-tight">
-                  Colophon
-                </p>
-                <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-ink/80">
+            <div className="lg:col-span-5">
+              <div className="pixel-panel p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-3 border-b-2 border-cream/15 pb-4">
+                  <p className="font-pixel text-[10px] uppercase leading-[1.6] text-gold">
+                    Colophon
+                  </p>
+                  <div aria-hidden="true" className="flex gap-1.5 text-pink">
+                    <PixelHeart className="size-4" />
+                    <PixelHeart className="size-4" />
+                    <PixelHeart className="size-4" />
+                  </div>
+                </div>
+                <ul className="mt-5 space-y-4 text-[1.22rem] leading-[1.3] text-cream/85">
                   <li className="flex gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-tangerine"
+                      className="mt-[0.55rem] size-2 shrink-0 bg-cyan"
                     />
                     Built with Next.js and TinaCMS
                   </li>
                   <li className="flex gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-cobalt"
+                      className="mt-[0.55rem] size-2 shrink-0 bg-pink"
                     />
                     Written in Markdown, stored in this repo
                   </li>
                   <li className="flex gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-ink"
+                      className="mt-[0.55rem] size-2 shrink-0 bg-gold"
                     />
                     <span>
                       Edited visually at{" "}
-                      <code className="rounded-sm bg-ink/10 px-1.5 py-0.5 font-mono text-[0.8em]">
+                      <code className="border border-cyan/35 bg-cyan/10 px-1.5 py-0.5 font-terminal text-[1.05em] text-gold">
                         /admin
                       </code>
                     </span>
                   </li>
                 </ul>
+                <p className="mt-5 border-t-2 border-cream/15 pt-4 font-pixel text-[9px] uppercase leading-[1.7] text-cream/60">
+                  File 01 · Checkpoint saved
+                </p>
               </div>
             </div>
           </div>

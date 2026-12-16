@@ -5,7 +5,7 @@ import { Header } from "./nav/header";
 import { Footer } from "./nav/footer";
 
 type LayoutProps = PropsWithChildren & {
-  rawPageData?: any;
+  rawPageData?: object;
 };
 
 export default async function Layout({ children, rawPageData }: LayoutProps) {
@@ -23,11 +23,16 @@ export default async function Layout({ children, rawPageData }: LayoutProps) {
 
   return (
     <LayoutProvider globalSettings={globalData.global} pageData={rawPageData}>
-      <Header />
-      <main className="overflow-x-hidden pt-20">
-        {children}
-      </main>
-      <Footer />
+      <div className="flex min-h-screen flex-col">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main-content" className="flex-1 overflow-x-hidden pt-[68px]">
+          {children}
+        </main>
+        <Footer />
+      </div>
     </LayoutProvider>
   );
 }

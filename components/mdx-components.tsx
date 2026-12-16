@@ -6,6 +6,8 @@ import { Prism } from 'tinacms/dist/rich-text/prism';
 import { Video } from './blocks/video';
 import { PageBlocksVideo } from '@/tina/__generated__/types';
 import { Mermaid } from './blocks/mermaid';
+import { TableBlock, type TableBlockProps } from './blocks/table-block';
+import { QuantizationFigure, type QuantizationFigureProps } from './blocks/quantization-figure';
 
 function getContrastColor(hex: string): string {
   const c = hex.replace('#', '');
@@ -32,6 +34,8 @@ export const components: Components<{
     disclaimer?: TinaMarkdownContent;
   };
   video: PageBlocksVideo;
+  TableBlock: TableBlockProps;
+  QuantizationFigure: QuantizationFigureProps;
 }> = {
   code_block: (props) => {
     if (!props) {
@@ -43,6 +47,17 @@ export const components: Components<{
     }
 
     return <Prism lang={props.lang} value={props.value} />;
+  },
+  table: (props: {
+    align?: ('center' | 'left' | 'right')[];
+    tableRows?: { tableCells: { value: TinaMarkdownContent }[] }[];
+    children?: React.ReactNode;
+  } | undefined) => {
+    return (
+      <div className='blog-table not-prose overflow-x-auto'>
+        <table className='w-full'>{props?.children}</table>
+      </div>
+    );
   },
   BlockQuote: (props: {
     children: TinaMarkdownContent;
@@ -75,36 +90,29 @@ export const components: Components<{
   },
   NewsletterSignup: (props) => {
     return (
-      <div className='bg-white'>
-        <div className='max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8'>
-          <div className=''>
-            <TinaMarkdown content={props.children} />
-          </div>
-          <div className='mt-8 '>
-            <form className='sm:flex'>
-              <label htmlFor='email-address' className='sr-only'>
-                Email address
-              </label>
-              <input
-                id='email-address'
-                name='email-address'
-                type='email'
-                autoComplete='email'
-                required
-                className='w-full px-5 py-3 border border-gray-300 shadow-xs placeholder-gray-400 focus:ring-1 focus:ring-teal-500 focus:border-teal-500 sm:max-w-xs rounded-md'
-                placeholder={props.placeholder}
-              />
-              <div className='mt-3 rounded-md shadow-sm sm:mt-0 sm:ml-3 sm:shrink-0'>
-                <button
-                  type='submit'
-                  className='w-full flex items-center justify-center py-3 px-5 border border-transparent text-base font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-teal-500'
-                >
-                  {props.buttonText}
-                </button>
-              </div>
-            </form>
-            <div className='mt-3 text-sm text-gray-500'>{props.disclaimer && <TinaMarkdown content={props.disclaimer} />}</div>
-          </div>
+      <div className='not-prose pixel-panel my-8 p-5 sm:p-6'>
+        <div className='prose max-w-none'>
+          <TinaMarkdown content={props.children} />
+        </div>
+        <form className='mt-5 flex flex-col gap-3 sm:flex-row'>
+          <label htmlFor='email-address' className='sr-only'>
+            Email address
+          </label>
+          <input
+            id='email-address'
+            name='email-address'
+            type='email'
+            autoComplete='email'
+            required
+            className='w-full border-[3px] border-cream/40 bg-night px-4 py-2.5 font-terminal text-[1.25rem] text-cream placeholder:text-cream/55 focus:border-cyan focus:outline-none sm:max-w-sm'
+            placeholder={props.placeholder}
+          />
+          <button type='submit' className='pixel-btn pixel-btn--sm shrink-0'>
+            {props.buttonText}
+          </button>
+        </form>
+        <div className='mt-3 text-base text-cream/65'>
+          {props.disclaimer && <TinaMarkdown content={props.disclaimer} />}
         </div>
       </div>
     );
@@ -115,7 +123,13 @@ export const components: Components<{
     }
     return (
       <span className='flex items-center justify-center'>
-        <Image src={props.url} alt={props.alt || ''} width={500} height={500} />
+        <Image
+          src={props.url}
+          alt={props.alt || ''}
+          width={500}
+          height={500}
+          className='h-auto max-w-full border-[3px] border-cream shadow-[5px_5px_0_var(--color-cyan)]'
+        />
       </span>
     );
   },
@@ -125,6 +139,8 @@ export const components: Components<{
     </mark>
   ),
   mermaid: (props: any) => <Mermaid {...props} />,
+  TableBlock: (props) => <TableBlock {...props} />,
+  QuantizationFigure: (props) => <QuantizationFigure {...props} />,
   video: (props) => {
     return <Video data={props} />;
   },

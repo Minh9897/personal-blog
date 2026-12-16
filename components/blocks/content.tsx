@@ -11,15 +11,19 @@ import { ScriptCopyBtn } from '../magicui/script-copy-btn';
 
 export const Content = ({ data }: { data: PageBlocksContent }) => {
   return (
-    <Section background={data.background!} className='prose prose-lg' data-tina-field={tinaField(data, 'body')}>
-      <TinaMarkdown
-        content={data.body}
-        components={{
-          ...components,
-          mermaid: (props: any) => <Mermaid {...props} />,
-          scriptCopyBlock: (props: any) => <ScriptCopyBtn {...props} />,
-        }}
-      />
+    <Section className='max-w-4xl'>
+      <div className='pixel-panel p-5 sm:p-8 md:p-10'>
+        <div data-tina-field={tinaField(data, 'body')} className='prose max-w-none'>
+          <TinaMarkdown
+            content={data.body}
+            components={{
+              ...components,
+              mermaid: (props: any) => <Mermaid {...props} />,
+              scriptCopyBlock: (props: any) => <ScriptCopyBtn {...props} />,
+            }}
+          />
+        </div>
+      </div>
     </Section>
   );
 };

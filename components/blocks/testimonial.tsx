@@ -9,8 +9,8 @@ export const Testimonial = ({ data }: { data: PageBlocksTestimonial }) => {
   return (
     <Section background={data.background!}>
       <div className="text-center">
-        <h2 className="text-title text-3xl font-semibold" data-tina-field={tinaField(data, 'title')}>{data.title}</h2>
-        <p className="text-body mt-6" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
+        <h2 className="font-pixel text-[clamp(1.5rem,3.5vw,2.4rem)] uppercase leading-[1.35] text-gold" data-tina-field={tinaField(data, 'title')}>{data.title}</h2>
+        <p className="mt-5 text-[1.3rem] leading-snug text-cream/70" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
       </div>
       <div className="mt-8 [column-width:300px] [column-gap:1.5rem] md:mt-12">
         {data.testimonials?.map((testimonial, index) => (
@@ -35,10 +35,10 @@ const TestimonialCard = ({ testimonial }: { testimonial: PageBlocksTestimonialTe
         <div>
           <h3 className="font-medium" data-tina-field={tinaField(testimonial, 'author')}>{testimonial.author}</h3>
 
-          <span className="text-muted-foreground block text-sm tracking-wide" data-tina-field={tinaField(testimonial, 'role')}>{testimonial.role}</span>
+          <span className="block font-pixel text-[9px] uppercase leading-[1.6] text-gold" data-tina-field={tinaField(testimonial, 'role')}>{testimonial.role}</span>
 
           <blockquote className="mt-3" data-tina-field={tinaField(testimonial, 'quote')}>
-            <p className="text-gray-700 dark:text-gray-300">{testimonial.quote}</p>
+            <p className="text-[1.2rem] leading-snug text-cream/75">{testimonial.quote}</p>
           </blockquote>
         </div>
       </CardContent>

@@ -14,3 +14,10 @@ This blog runs on [Next.js](https://nextjs.org) with [TinaCMS](https://tina.io) 
 Every post, page, and setting lives as a file in this repository. TinaCMS reads those files, exposes them through GraphQL, and gives me a visual editor at `/admin` that writes changes straight back to disk.
 
 That means I can write in Markdown when I want, or open the editor and edit the landing page, posts, and global settings in the browser. No database to babysit, and the content is always versioned with the code.
+
+Posts can also embed interactive React components registered as rich-text templates, like this bit-width explorer:
+
+<QuantizationFigure
+  caption="A smooth signal quantised to evenly spaced levels. Round to nearest gives a fixed staircase; switch to stochastic rounding and turn on the time-average to watch the average converge back to the signal."
+  initialBits={3}
+/>

@@ -1,8 +1,7 @@
 ---
 title: Hello World
-excerpt: >
-  Welcome to my new blog! This is the first post, written in Markdown and
-  editable through TinaCMS.
+excerpt: |
+  Welcome to my new blog! This is the first post, written in Markdown and editable through TinaCMS.
 author: content/authors/minh.md
 date: 2026-12-16T00:00:00.000Z
 tags:
@@ -13,8 +12,74 @@ Welcome to my blog! This is my first post. I'll use this space to share thoughts
 
 ## Why TinaCMS?
 
-TinaCMS is a Git-backed headless CMS: content lives as Markdown in this repository, and I can edit it visually at `/admin`.
+TinaCMS is a<mark style={{ backgroundColor: "#FEF08A" }}> Git-backed he</mark>adless CMS: content lives as Markdown in this repository, and I can edit it visually at `/admin`.
 
 ## Editing this post
+
+```mermaid
+%% This won't render without implementing a rendering engine (e.g. mermaid on npm)
+flowchart TD
+    id1(this is an example flow diagram)
+    --> id2(modify me to see changes!)
+    id2
+    --> id3(Click the top button to preview the changes)
+    --> id4(Learn about mermaid diagrams - mermaid.js.org)
+```
+
+| asdasfasdas | asdas   |
+| ----------- | ------- |
+| dasdas      | asd     |
+| asdasd      | dasdasd |
+
+<TableBlock
+  caption=""
+  rows={[
+    {
+      header: true,
+      cells: [
+        {
+          text: "Column 1",
+          header: true,
+          colSpan: 1,
+          rowSpan: 1,
+          align: "center"
+        },
+        {
+          text: "Column 2",
+          header: true,
+          colSpan: 1,
+          rowSpan: 1,
+          align: "center"
+        }
+      ]
+    },
+    {
+      header: false,
+      cells: [
+        { text: "", header: false, colSpan: 1, rowSpan: 1, align: "left" },
+        { text: "", header: false, colSpan: 1, rowSpan: 1, align: "left" }
+      ]
+    },
+    {
+      header: false,
+      cells: [
+        {
+          text: "center me",
+          header: false,
+          colSpan: 2,
+          rowSpan: 1,
+          align: "center"
+        }
+      ]
+    },
+    {
+      header: false,
+      cells: [
+        { text: "", header: false, colSpan: 1, rowSpan: 1, align: "left" },
+        { text: "", header: false, colSpan: 1, rowSpan: 1, align: "left" }
+      ]
+    }
+  ]}
+/>
 
 Open `http://localhost:3000/admin` while running `pnpm dev`, sign in, and edit this post. Changes are written straight back to `content/posts/hello-world.mdx`.

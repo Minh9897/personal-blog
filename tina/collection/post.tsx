@@ -1,5 +1,7 @@
 import React from 'react';
 import { videoBlockSchema } from '../blocks/video';
+import { tableBlockSchema } from '../blocks/table';
+import { quantizationFigureSchema } from '../blocks/quantization-figure';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Collection } from 'tinacms';
 
@@ -179,6 +181,8 @@ const Post: Collection = {
           },
         },
         videoBlockSchema,
+        tableBlockSchema,
+        quantizationFigureSchema,
       ],
       isBody: true,
     },

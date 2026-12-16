@@ -1,6 +1,7 @@
 import type { Template } from 'tinacms';
 import { sectionBlockSchemaField } from '../fields/section';
 import { scriptCopyBlockSchema } from './script-copy';
+import { tableBlockSchema } from './table';
 
 export const contentBlockSchema: Template = {
   name: 'content',
@@ -17,7 +18,7 @@ export const contentBlockSchema: Template = {
       type: 'rich-text',
       label: 'Body',
       name: 'body',
-      templates: [scriptCopyBlockSchema],
+      templates: [scriptCopyBlockSchema, tableBlockSchema],
     },
   ],
 };

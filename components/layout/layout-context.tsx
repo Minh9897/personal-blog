@@ -2,13 +2,15 @@
 import React, { useState, useContext } from "react";
 import { GlobalQuery } from "../../tina/__generated__/types";
 
+type PageData = object | undefined;
+
 interface LayoutState {
   globalSettings: GlobalQuery["global"];
   setGlobalSettings: React.Dispatch<
     React.SetStateAction<GlobalQuery["global"]>
   >;
-  pageData: {};
-  setPageData: React.Dispatch<React.SetStateAction<{}>>;
+  pageData: PageData;
+  setPageData: React.Dispatch<React.SetStateAction<PageData>>;
   theme: GlobalQuery["global"]["theme"];
 }
 
@@ -31,7 +33,7 @@ export const useLayout = () => {
 interface LayoutProviderProps {
   children: React.ReactNode;
   globalSettings: GlobalQuery["global"];
-  pageData: {};
+  pageData: PageData;
 }
 
 export const LayoutProvider: React.FC<LayoutProviderProps> = ({
@@ -42,7 +44,7 @@ export const LayoutProvider: React.FC<LayoutProviderProps> = ({
   const [globalSettings, setGlobalSettings] = useState<GlobalQuery["global"]>(
     initialGlobalSettings
   );
-  const [pageData, setPageData] = useState<{}>(initialPageData);
+  const [pageData, setPageData] = useState<PageData>(initialPageData);
 
   const theme = globalSettings.theme;
 

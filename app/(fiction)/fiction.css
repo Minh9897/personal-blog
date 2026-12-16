@@ -1,0 +1,480 @@
+/* Fiction section — "The Margin", an editorial print theme.
+   Unlayered on purpose so it overrides the arcade base styles in styles.css. */
+
+html:has(.fiction-shell) {
+  background: #efe7d6;
+  color-scheme: light;
+}
+
+body:has(.fiction-shell) {
+  background-color: #f3ecdc;
+  background-image: none;
+  color: #221c17;
+  font-family: var(--font-fiction-serif), Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+body:has(.fiction-shell)::after {
+  display: none;
+  content: none;
+}
+
+.fiction-shell {
+  --fic-paper: #f3ecdc;
+  --fic-paper-deep: #e9dfcb;
+  --fic-ink: #221c17;
+  --fic-ink-soft: #5a4f43;
+  --fic-rule: #c9bda6;
+  --fic-accent: #8a2f24;
+  --fic-serif: var(--font-fiction-serif), Georgia, "Times New Roman", serif;
+  --fic-mono: var(--font-fiction-mono), ui-monospace, "Courier New", monospace;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--fic-ink);
+  background-color: var(--fic-paper);
+  background-image:
+    radial-gradient(rgb(34 28 23 / 0.05) 0.7px, transparent 0.8px),
+    linear-gradient(180deg, rgb(255 255 255 / 0.45), transparent 22rem);
+  background-size: 4px 4px, auto;
+  font-family: var(--fic-serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.fiction-shell ::selection {
+  background: var(--fic-accent);
+  color: var(--fic-paper);
+}
+
+.fiction-shell :focus-visible {
+  outline: 2px solid var(--fic-accent);
+  outline-offset: 4px;
+}
+
+.fiction-shell :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--fic-serif);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.fiction-shell a {
+  color: inherit;
+}
+
+.fic-shell-inner {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+.fic-skip {
+  position: fixed;
+  top: -200px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--fic-ink);
+  background: var(--fic-paper);
+  color: var(--fic-ink);
+  font-family: var(--fic-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.fic-skip:focus {
+  top: 1rem;
+}
+
+/* ---------- Masthead / navigation ---------- */
+
+.fic-header {
+  border-bottom: 1px solid var(--fic-rule);
+}
+
+.fic-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.35rem 0;
+}
+
+.fic-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 1.65rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.fic-wordmark span {
+  font-family: var(--fic-mono);
+  font-size: 0.6rem;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fic-accent);
+}
+
+.fic-nav {
+  display: flex;
+  gap: 1.75rem;
+  font-family: var(--fic-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fic-nav a {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  color: var(--fic-ink-soft);
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.fic-nav a:hover,
+.fic-nav a[aria-current="page"] {
+  color: var(--fic-ink);
+  border-bottom-color: var(--fic-accent);
+}
+
+.fic-main {
+  flex: 1;
+  padding: 3.5rem 0 6rem;
+}
+
+.fic-kicker {
+  font-family: var(--fic-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fic-accent);
+}
+
+/* ---------- Story index ---------- */
+
+.fic-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 2px solid var(--fic-ink);
+}
+
+.fic-masthead h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(3rem, 8vw, 5.75rem);
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+
+.fic-masthead__note {
+  max-width: 34ch;
+  color: var(--fic-ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.fic-empty {
+  padding: 3rem 0;
+  color: var(--fic-ink-soft);
+  font-style: italic;
+}
+
+.fic-stories {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fic-story-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid var(--fic-rule);
+}
+
+.fic-story-row__index {
+  font-family: var(--fic-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--fic-ink-soft);
+}
+
+.fic-story-row h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.fic-story-row h2 a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--fic-accent), var(--fic-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 200ms ease, color 200ms ease;
+}
+
+.fic-story-row h2 a:hover {
+  color: var(--fic-accent);
+  background-size: 100% 1px;
+}
+
+.fic-story-row__excerpt {
+  max-width: 58ch;
+  margin-top: 0.65rem;
+  color: var(--fic-ink-soft);
+}
+
+.fic-story-row__meta {
+  font-family: var(--fic-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--fic-ink-soft);
+}
+
+/* ---------- Story page ---------- */
+
+.fic-story {
+  width: min(100% - 2.5rem, 46rem);
+  margin: 0 auto;
+}
+
+.fic-story__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fic-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fic-ink-soft);
+  transition: color 150ms ease;
+}
+
+.fic-story__back:hover {
+  color: var(--fic-accent);
+}
+
+.fic-story__header {
+  margin-top: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--fic-rule);
+}
+
+.fic-story__title {
+  margin-top: 0.9rem;
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.fic-story__standfirst {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--fic-ink-soft);
+}
+
+.fic-story__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--fic-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fic-ink-soft);
+}
+
+.fic-prose {
+  margin-top: 2.75rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.75;
+}
+
+.fic-prose > * + * {
+  margin-top: 1.35em;
+}
+
+.fic-prose > p:first-of-type::first-letter {
+  float: left;
+  padding: 0.08em 0.12em 0 0;
+  font-size: 4.1em;
+  font-weight: 500;
+  line-height: 0.78;
+  color: var(--fic-accent);
+}
+
+.fic-prose h2 {
+  margin-top: 2.4em;
+  font-size: 1.65em;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.fic-prose h3 {
+  margin-top: 2em;
+  font-family: var(--fic-mono);
+  font-size: 1em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fic-prose blockquote {
+  margin: 2.2em 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--fic-accent);
+  font-size: 1.12em;
+  font-style: italic;
+  color: var(--fic-ink-soft);
+}
+
+.fic-prose a {
+  color: var(--fic-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.fic-prose strong {
+  font-weight: 600;
+}
+
+.fic-prose ul,
+.fic-prose ol {
+  padding-left: 1.4em;
+}
+
+.fic-prose ul {
+  list-style: disc;
+}
+
+.fic-prose ol {
+  list-style: decimal;
+}
+
+.fic-prose li + li {
+  margin-top: 0.4em;
+}
+
+.fic-prose hr {
+  margin: 2.8em 0;
+  border: 0;
+  text-align: center;
+}
+
+.fic-prose hr::after {
+  content: "❦";
+  font-size: 1.2rem;
+  color: var(--fic-accent);
+}
+
+.fic-prose code {
+  padding: 0.1em 0.35em;
+  background: var(--fic-paper-deep);
+  font-family: var(--fic-mono);
+  font-size: 0.85em;
+}
+
+.fic-prose pre {
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--fic-rule);
+  background: var(--fic-paper-deep);
+  font-family: var(--fic-mono);
+  font-size: 0.82em;
+  line-height: 1.6;
+}
+
+.fic-prose pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.fic-story__end {
+  margin-top: 4rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--fic-rule);
+}
+
+/* ---------- Footer ---------- */
+
+.fic-footer {
+  border-top: 1px solid var(--fic-rule);
+}
+
+.fic-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.6rem 0 2.2rem;
+  font-family: var(--fic-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fic-ink-soft);
+}
+
+.fic-footer a {
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+
+.fic-footer a:hover {
+  color: var(--fic-accent);
+  border-bottom-color: currentColor;
+}
+
+@media (max-width: 720px) {
+  .fic-masthead {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .fic-story-row {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.9rem 1rem;
+  }
+
+  .fic-story-row__meta {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .fic-nav {
+    gap: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiction-shell *,
+  .fiction-shell *::before,
+  .fiction-shell *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

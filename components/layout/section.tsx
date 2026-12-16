@@ -6,15 +6,14 @@ interface SectionProps extends React.HTMLProps<HTMLElement> {
   children: ReactNode;
 }
 
-export const Section: React.FC<SectionProps> = ({ className, children, background, ...props }) => {
+export const Section: React.FC<SectionProps> = ({ className, children, background: _background, ...props }) => {
+  void _background;
   return (
-    <div className={background || "bg-default"}>
-      <section
-        className={cn("py-12 mx-auto max-w-7xl px-6", className)}
-        {...props}
-      >
-        {children}
-      </section>
-    </div>
+    <section
+      className={cn("mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 md:px-8 md:py-16", className)}
+      {...props}
+    >
+      {children}
+    </section>
   );
 };
