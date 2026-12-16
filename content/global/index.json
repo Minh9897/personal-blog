@@ -1,0 +1,36 @@
+{
+  "header": {
+    "icon": {
+      "name": "BiPencil",
+      "color": "orange",
+      "style": "float"
+    },
+    "name": "Minh's Blog",
+    "color": "default",
+    "nav": [
+      {
+        "href": "/posts",
+        "label": "Blog"
+      },
+      {
+        "href": "/about",
+        "label": "About"
+      }
+    ]
+  },
+  "footer": {
+    "social": [
+      {
+        "icon": {
+          "name": "FaGithub"
+        },
+        "url": "https://github.com/Minh9897"
+      }
+    ]
+  },
+  "theme": {
+    "color": "blue",
+    "font": "sans",
+    "darkMode": "light"
+  }
+}
